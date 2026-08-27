@@ -7,7 +7,7 @@
 
 ## 📖 项目初衷 · Project Motivation
 
-### 🇨🇳 中文
+###  中文
 大多数个人目标（如学习新技术、写作输出、考证攻坚或建立习惯）之所以半途而废，主要原因在于：
 1. **目标过于宏大，缺乏阶梯式拆解**；
 2. **缺乏明确的最低交付标准（验收指标）**；
@@ -22,7 +22,7 @@
 
 ---
 
-### 🇬🇧 English
+###  English
 Most long-term self-directed goals (such as mastering a technical stack, content creation, exam prep, or fitness routines) fall short due to three core friction points:
 1. **Overwhelming scope** without structured, progressive breakdown;
 2. **Lack of explicit minimum deliverable criteria** (concrete acceptance standards);
