@@ -2,5 +2,7 @@
   "name": "极简目标学堂 (GoalStudio LMS)",
   "description": "基于大学网课师生互动闭环（选课、备课拆解、作业布置、提交、智能批改、复盘、结课）的极简个人目标管理平台，由 AI 导师伴学指导。",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
