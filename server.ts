@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, Type, ThinkingLevel } from '@google/genai';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -11,11 +11,11 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '10mb' }));
 
-// Candidate models in order of priority
+// High-speed low-latency candidate models
 const CANDIDATE_MODELS = [
-  'gemini-3.7-flash',
-  'gemini-flash-latest',
   'gemini-3.1-flash-lite',
+  'gemini-flash-latest',
+  'gemini-3.7-flash',
 ];
 
 // Initialize Gemini Client
@@ -41,6 +41,16 @@ function cleanJsonString(raw: string): string {
   return cleaned.trim();
 }
 
+// Helper to run a promise with a hard timeout limit
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number, timeoutMsg: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) =>
+      setTimeout(() => reject(new Error(timeoutMsg)), timeoutMs)
+    ),
+  ]);
+}
+
 async function generateWithResilience(
   ai: GoogleGenAI,
   options: {
@@ -50,55 +60,58 @@ async function generateWithResilience(
     fallbackFn?: () => any;
   }
 ) {
-  let lastError: any = null;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
 
-  for (const model of CANDIDATE_MODELS) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const config: any = {
-          responseMimeType: 'application/json',
-        };
-        if (options.systemInstruction) {
-          config.systemInstruction = options.systemInstruction;
-        }
-        if (options.responseSchema) {
-          config.responseSchema = options.responseSchema;
-        }
-
-        const response = await ai.models.generateContent({
-          model,
-          contents: options.contents,
-          config,
-        });
-
-        const text = response.text || '';
-        const parsed = JSON.parse(cleanJsonString(text));
-        return parsed;
-      } catch (err: any) {
-        lastError = err;
-        console.warn(`[Gemini] Model ${model} attempt ${attempt} error:`, err?.message || err);
-        const errMsg = String(err?.message || '').toLowerCase();
-        const isTransient =
-          err?.status === 503 ||
-          err?.status === 429 ||
-          errMsg.includes('503') ||
-          errMsg.includes('demand') ||
-          errMsg.includes('unavailable') ||
-          errMsg.includes('resource_exhausted') ||
-          errMsg.includes('overloaded');
-
-        if (isTransient) {
-          await new Promise((resolve) => setTimeout(resolve, 800 * attempt));
-          continue;
-        } else {
-          break;
-        }
-      }
+  // If no API key is configured in the environment, use intelligent fallback instantly (0ms latency)
+  if (!apiKey) {
+    if (options.fallbackFn) {
+      return options.fallbackFn();
     }
   }
 
+  let lastError: any = null;
+
+  for (const model of CANDIDATE_MODELS) {
+    try {
+      const config: any = {
+        responseMimeType: 'application/json',
+      };
+      if (options.systemInstruction) {
+        config.systemInstruction = options.systemInstruction;
+      }
+      if (options.responseSchema) {
+        config.responseSchema = options.responseSchema;
+      }
+      // Use low thinking latency for faster academic evaluation & syllabus breakdown
+      config.thinkingConfig = {
+        thinkingLevel: ThinkingLevel.LOW,
+      };
+
+      // Cap each request at 6.5s to prevent long frontend freezes
+      const response = await withTimeout(
+        ai.models.generateContent({
+          model,
+          contents: options.contents,
+          config,
+        }),
+        6500,
+        `Timeout with model ${model}`
+      );
+
+      const text = response.text || '';
+      const parsed = JSON.parse(cleanJsonString(text));
+      return parsed;
+    } catch (err: any) {
+      lastError = err;
+      console.warn(`[Gemini] Model ${model} failed quickly:`, err?.message || err);
+      // Fast switch to next candidate model
+      continue;
+    }
+  }
+
+  // Gracefully fallback to high-quality academic template generator
   if (options.fallbackFn) {
-    console.warn('[Gemini] All models encountered transient load spikes, using intelligent academic template generator');
+    console.warn('[Gemini] All models encountered transient load, utilizing optimized fallback generator');
     return options.fallbackFn();
   }
 
