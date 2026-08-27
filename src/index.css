@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #FAF9F6;
+    color: #2D2D2D;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    selection-background-color: #E5E5E1;
+    selection-color: #1A1A1A;
+  }
+
+  /* Artistic Flair Serif Headings */
+  .font-serif-heading {
+    font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  }
+
+  .font-serif-body {
+    font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Artistic Flair theme custom classes */
+.bg-parchment {
+  background-color: #FAF9F6;
+}
+
+.bg-paper-card {
+  background-color: #FFFFFF;
+}
+
+.bg-subtle-box {
+  background-color: #F1F0EC;
+}
+
+.bg-warm-quote {
+  background-color: #F9F6F2;
+}
+
+.border-artistic {
+  border-color: #E5E5E1;
+}
+
+.border-subtle {
+  border-color: #F1F0EC;
+}
+
+.text-charcoal {
+  color: #1A1A1A;
+}
+
+.text-body-dark {
+  color: #2D2D2D;
+}
+
+.text-muted-artistic {
+  color: #8C8C8C;
+}
+
+.text-ochre {
+  color: #A67C52;
+}
+
+.bg-ochre {
+  background-color: #A67C52;
+}
+
+.border-ochre {
+  border-color: #A67C52;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D1CE;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8C8C8C;
+}
