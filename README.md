@@ -2,6 +2,8 @@
 
 > **基于大学研讨网课闭环理念的极简个人目标达成与 AI 伴学导师平台**  
 > *A minimalist personal goal accomplishment platform inspired by academic seminar closed-loop pedagogies and powered by an AI Mentor.*
+>
+> https://goalstudio-lms-639118505625.us-east1.run.app
 
 ---
 
