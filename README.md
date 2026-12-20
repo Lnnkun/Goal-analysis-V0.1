@@ -1,4 +1,4 @@
-# 极简目标学堂 · GoalStudio LMS
+# 极简目标学堂 · GoalStudio LMS 
 
 > **基于大学研讨网课闭环理念的极简个人目标达成与 AI 伴学导师平台**  
 > *A minimalist personal goal accomplishment platform inspired by academic seminar closed-loop pedagogies and powered by an AI Mentor.*
